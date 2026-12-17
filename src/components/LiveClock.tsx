@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { intlLocale, type Locale } from "@/i18n/config";
 
-export default function LiveClock({ timeZone }: { timeZone: string }) {
+export default function LiveClock({ timeZone, locale }: { timeZone: string; locale: Locale }) {
 	const [now, setNow] = useState<Date | null>(null);
 
 	useEffect(() => {
@@ -12,7 +13,7 @@ export default function LiveClock({ timeZone }: { timeZone: string }) {
 	}, []);
 
 	const fmt = (opts: Intl.DateTimeFormatOptions) =>
-		now ? new Intl.DateTimeFormat("en-GB", { timeZone, ...opts }).format(now) : "--";
+		now ? new Intl.DateTimeFormat(intlLocale[locale], { timeZone, hour12: false, ...opts }).format(now) : "--";
 
 	return (
 		<>

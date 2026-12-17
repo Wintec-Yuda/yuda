@@ -4,14 +4,17 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FiBriefcase, FiFolder, FiHome, FiLayers, FiSend } from "react-icons/fi";
 import { profile } from "@/data/profile";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { useI18n } from "@/i18n/I18nProvider";
+import LanguageSwitch from "./LanguageSwitch";
 import { StatusDot } from "./ui";
 
-const links = [
-	{ id: "home", label: "Home", icon: FiHome },
-	{ id: "stack", label: "Stack", icon: FiLayers },
-	{ id: "work", label: "Work", icon: FiBriefcase },
-	{ id: "projects", label: "Projects", icon: FiFolder },
-	{ id: "contact", label: "Contact", icon: FiSend },
+const links: { id: keyof Dictionary["nav"]; icon: typeof FiHome }[] = [
+	{ id: "home", icon: FiHome },
+	{ id: "stack", icon: FiLayers },
+	{ id: "work", icon: FiBriefcase },
+	{ id: "projects", icon: FiFolder },
+	{ id: "contact", icon: FiSend },
 ];
 
 function useActiveSection() {
@@ -31,6 +34,7 @@ function useActiveSection() {
 }
 
 export default function Nav() {
+	const { t } = useI18n();
 	const active = useActiveSection();
 	const [scrolled, setScrolled] = useState(false);
 
@@ -72,22 +76,23 @@ export default function Nav() {
 										transition={{ type: "spring", stiffness: 400, damping: 32 }}
 									/>
 								)}
-								{l.label}
+								{t.nav[l.id]}
 							</a>
 						))}
 					</nav>
 
 					<div className="flex items-center gap-3">
 						<span className="flex items-center gap-2 font-mono text-[11px] text-muted">
-							<StatusDot /> <span className="hidden sm:inline">open to work</span>
+							<StatusDot /> <span className="hidden lg:inline">{t.nav.openToWork}</span>
 						</span>
+						<LanguageSwitch section={active} />
 						<a
 							href={profile.cv}
 							target="_blank"
 							rel="noreferrer"
 							className="hidden rounded-full bg-fg px-4 py-1.5 text-sm font-medium text-bg transition hover:bg-accent md:inline-block"
 						>
-							Resume
+							{t.nav.resume}
 						</a>
 					</div>
 				</div>
@@ -103,7 +108,7 @@ export default function Nav() {
 							<a
 								key={l.id}
 								href={`#${l.id}`}
-								aria-label={l.label}
+								aria-label={t.nav[l.id]}
 								className={`relative flex h-11 items-center gap-2 rounded-full px-3.5 text-sm transition-colors ${
 									isActive ? "text-bg" : "text-muted"
 								}`}
@@ -118,7 +123,7 @@ export default function Nav() {
 								<Icon className="size-[18px]" />
 								{isActive && (
 									<motion.span initial={{ opacity: 0, width: 0 }} animate={{ opacity: 1, width: "auto" }} className="overflow-hidden whitespace-nowrap text-xs font-medium">
-										{l.label}
+										{t.nav[l.id]}
 									</motion.span>
 								)}
 							</a>

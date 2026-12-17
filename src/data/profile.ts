@@ -1,19 +1,25 @@
 // Semua konten portfolio ada di sini. Ubah file ini saja untuk update isi web.
+// Teks yang tampil ke pengunjung ditulis dua bahasa: { en: "...", id: "..." }.
+// Teks UI (tombol, judul section) ada di src/i18n/dictionaries.ts.
+import type { Localized } from "@/i18n/config";
 
-export type StackGroup = { group: string; items: string[] };
+export type StackGroup = {
+	key: "frontend" | "backend" | "database" | "devops" | "ai";
+	items: string[];
+};
 
 export type Experience = {
 	role: string;
 	company: string;
-	type: string;
-	period: string;
-	points: string[];
+	type: Localized;
+	period: Localized;
+	points: Localized[];
 	tags: string[];
 };
 
 export type Project = {
 	title: string;
-	description: string;
+	description: Localized;
 	tags: string[];
 	status: "live" | "building";
 	url?: string;
@@ -25,9 +31,11 @@ export const profile = {
 	name: "Mochamad Yuda Trinurais",
 	shortName: "Yuda",
 	role: "Fullstack Developer",
-	tagline:
-		"I build web & mobile products end to end, from microservices and APIs to real-time dashboards and pixel-perfect interfaces.",
-	location: "Kediri, East Java",
+	tagline: {
+		en: "I build web & mobile products end to end, from microservices and APIs to real-time dashboards and pixel-perfect interfaces.",
+		id: "Saya membangun produk web & mobile dari ujung ke ujung, mulai dari microservice dan API sampai dashboard real-time dan antarmuka yang rapi.",
+	},
+	location: { en: "Kediri, East Java", id: "Kediri, Jawa Timur" },
 	timezone: "Asia/Jakarta",
 	available: true,
 	email: "mochamadyudatrinurais@gmail.com",
@@ -38,52 +46,72 @@ export const profile = {
 	},
 	education: {
 		school: "Universitas Nusantara PGRI Kediri",
-		degree: "B.Sc. Informatics Engineering",
+		degree: { en: "B.Sc. Informatics Engineering", id: "S1 Teknik Informatika" },
 		period: "2020 — 2024",
 		gpa: "3.84",
 	},
-	about:
-		"Fullstack developer with an Informatics Engineering degree (GPA 3.84). I work across React, Next.js, Vue and React Native on the frontend, and Node.js, NestJS and Laravel on the backend. I design microservices and REST APIs, run PostgreSQL, MySQL and Redis, and ship with Docker and CI/CD. I use AI tools like Claude Code with a structured flow (plan, build, review, refactor) so every line is validated before it reaches the codebase.",
-} as const;
+	about: {
+		en: "Fullstack developer with an Informatics Engineering degree (GPA 3.84). I work across React, Next.js, Vue and React Native on the frontend, and Node.js, NestJS and Laravel on the backend. I design microservices and REST APIs, run PostgreSQL, MySQL and Redis, and ship with Docker and CI/CD. I use AI tools like Claude Code with a structured flow (plan, build, review, refactor) so every line is validated before it reaches the codebase.",
+		id: "Fullstack developer lulusan S1 Teknik Informatika (IPK 3.84). Saya bekerja dengan React, Next.js, Vue, dan React Native di sisi frontend, serta Node.js, NestJS, dan Laravel di sisi backend. Saya merancang microservice dan REST API, mengelola PostgreSQL, MySQL, dan Redis, serta melakukan deployment dengan Docker dan CI/CD. Saya memakai AI tools seperti Claude Code dengan alur terstruktur (perencanaan, implementasi, review, refactoring) agar setiap baris kode tervalidasi sebelum masuk codebase.",
+	},
+};
 
 export const stack: StackGroup[] = [
-	{
-		group: "Frontend",
-		items: ["React", "Next.js", "Vue", "React Native", "TypeScript", "JavaScript", "Tailwind CSS"],
-	},
-	{
-		group: "Backend",
-		items: ["Node.js", "NestJS", "Laravel", "PHP", "Python", "REST API", "Microservices"],
-	},
-	{ group: "Database", items: ["PostgreSQL", "MySQL", "Redis", "MinIO"] },
-	{ group: "DevOps", items: ["Docker", "CI/CD", "Git"] },
-	{ group: "AI Tools", items: ["Claude Code", "GitHub Copilot", "Cursor"] },
+	{ key: "frontend", items: ["React", "Next.js", "Vue", "React Native", "TypeScript", "JavaScript", "Tailwind CSS"] },
+	{ key: "backend", items: ["Node.js", "NestJS", "Laravel", "PHP", "Python", "REST API", "Microservices"] },
+	{ key: "database", items: ["PostgreSQL", "MySQL", "Redis", "MinIO"] },
+	{ key: "devops", items: ["Docker", "CI/CD", "Git"] },
+	{ key: "ai", items: ["Claude Code", "GitHub Copilot", "Cursor"] },
 ];
 
 export const experience: Experience[] = [
 	{
 		role: "Fullstack Developer",
 		company: "PT Hitztar Cipta Persona",
-		type: "Full-time",
-		period: "Oct 2026 — Nov 2026",
+		type: { en: "Full-time", id: "Full-time" },
+		period: { en: "Oct 2026 — Nov 2026", id: "Okt 2026 — Nov 2026" },
 		points: [
-			"Designed and built an authentication microservice with NestJS, TypeScript, PostgreSQL and Redis.",
-			"Developed a React Native mobile app: features, testing, bug fixing and performance tuning.",
-			"Built the Next.js web frontend for social media and marketplace apps on a NestJS backend.",
-			"Managed image and video storage with MinIO; built and deployed with Docker and CI/CD.",
+			{
+				en: "Designed and built an authentication microservice with NestJS, TypeScript, PostgreSQL and Redis.",
+				id: "Merancang dan membangun microservice autentikasi dengan NestJS, TypeScript, PostgreSQL, dan Redis.",
+			},
+			{
+				en: "Developed a React Native mobile app: features, testing, bug fixing and performance tuning.",
+				id: "Mengembangkan aplikasi mobile React Native: fitur, pengujian, perbaikan bug, dan optimasi performa.",
+			},
+			{
+				en: "Built the Next.js web frontend for social media and marketplace apps on a NestJS backend.",
+				id: "Membangun frontend web Next.js untuk aplikasi media sosial dan marketplace dengan backend NestJS.",
+			},
+			{
+				en: "Managed image and video storage with MinIO; built and deployed with Docker and CI/CD.",
+				id: "Mengelola penyimpanan gambar dan video dengan MinIO; build dan deploy dengan Docker dan CI/CD.",
+			},
 		],
 		tags: ["NestJS", "React Native", "Next.js", "Redis", "MinIO", "Docker"],
 	},
 	{
 		role: "Frontend Developer",
 		company: "Krida Technologies",
-		type: "Remote",
-		period: "Aug 2025 — Jul 2026",
+		type: { en: "Remote", id: "Remote (WFH)" },
+		period: { en: "Aug 2025 — Jul 2026", id: "Agu 2025 — Jul 2026" },
 		points: [
-			"Built a Vue 3 operational monitoring dashboard running in real time, 24/7.",
-			"Created interactive data visualizations with ECharts, plus Leaflet and custom SVG maps.",
-			"Turned Figma designs into responsive, production-ready interfaces wired to REST APIs.",
-			"Architected reusable components so the codebase stays easy to maintain and extend.",
+			{
+				en: "Built a Vue 3 operational monitoring dashboard running in real time, 24/7.",
+				id: "Membangun dashboard monitoring operasional berbasis Vue 3 yang berjalan real-time 24 jam.",
+			},
+			{
+				en: "Created interactive data visualizations with ECharts, plus Leaflet and custom SVG maps.",
+				id: "Membuat visualisasi data interaktif dengan ECharts, serta peta interaktif Leaflet dan SVG kustom.",
+			},
+			{
+				en: "Turned Figma designs into responsive, production-ready interfaces wired to REST APIs.",
+				id: "Mengubah desain Figma menjadi antarmuka responsif siap production yang terhubung ke REST API.",
+			},
+			{
+				en: "Architected reusable components so the codebase stays easy to maintain and extend.",
+				id: "Merancang komponen reusable agar codebase mudah dirawat dan dikembangkan.",
+			},
 		],
 		tags: ["Vue 3", "ECharts", "Leaflet", "REST API", "Figma"],
 	},
@@ -93,30 +121,20 @@ export const experience: Experience[] = [
 // Contoh project live:
 // {
 //   title: "Nama Project",
-//   description: "Deskripsi singkat.",
+//   description: { en: "Short description.", id: "Deskripsi singkat." },
 //   tags: ["Next.js", "NestJS"],
 //   status: "live",
 //   url: "https://...",
 //   repo: "https://github.com/...",
 //   image: "/projects/nama.png",
 // },
+const comingSoon: Localized = {
+	en: "Something new is being built here. Stay tuned.",
+	id: "Sesuatu yang baru sedang dibangun di sini. Nantikan ya.",
+};
+
 export const projects: Project[] = [
-	{
-		title: "Project 01",
-		description: "Something new is being built here. Stay tuned.",
-		tags: ["Next.js", "NestJS"],
-		status: "building",
-	},
-	{
-		title: "Project 02",
-		description: "Something new is being built here. Stay tuned.",
-		tags: ["React Native", "Redis"],
-		status: "building",
-	},
-	{
-		title: "Project 03",
-		description: "Something new is being built here. Stay tuned.",
-		tags: ["Vue", "PostgreSQL"],
-		status: "building",
-	},
+	{ title: "Project 01", description: comingSoon, tags: ["Next.js", "NestJS"], status: "building" },
+	{ title: "Project 02", description: comingSoon, tags: ["React Native", "Redis"], status: "building" },
+	{ title: "Project 03", description: comingSoon, tags: ["Vue", "PostgreSQL"], status: "building" },
 ];

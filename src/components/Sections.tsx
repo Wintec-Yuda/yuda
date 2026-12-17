@@ -4,32 +4,34 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { FiArrowUpRight, FiCheck, FiCopy, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 import { experience, profile, projects, stack } from "@/data/profile";
+import { useI18n } from "@/i18n/I18nProvider";
 import { Card, Reveal, SectionTitle, StatusDot, Tag } from "./ui";
 
 /* ───────────── Stack ───────────── */
 
 export function Stack() {
+	const { t, l } = useI18n();
 	return (
 		<section id="stack" className="scroll-mt-20 py-14 sm:py-20">
-			<SectionTitle index="01" kicker="about & stack" title="Frontend to infra, one person." />
+			<SectionTitle index="01" kicker={t.stack.kicker} title={t.stack.title} />
 			<div className="grid gap-3 lg:grid-cols-12">
 				<Reveal className="lg:col-span-5">
 					<Card className="h-full p-6 sm:p-8">
-						<p className="text-lg leading-relaxed text-white/80">{profile.about}</p>
+						<p className="text-lg leading-relaxed text-white/80">{l(profile.about)}</p>
 						<div className="mt-8 border-t border-line pt-6 font-mono text-xs text-muted">
 							<p className="text-fg">{profile.education.school}</p>
 							<p className="mt-1">
-								{profile.education.degree} · {profile.education.period}
+								{l(profile.education.degree)} · {profile.education.period}
 							</p>
 						</div>
 					</Card>
 				</Reveal>
 				<div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
 					{stack.map((g, i) => (
-						<Reveal key={g.group} delay={i * 0.06} className={i === 0 ? "sm:col-span-2" : ""}>
+						<Reveal key={g.key} delay={i * 0.06} className={i === 0 ? "sm:col-span-2" : ""}>
 							<Card className="h-full p-5 sm:p-6">
 								<p className="mb-4 flex items-center justify-between font-mono text-xs text-muted">
-									{g.group.toLowerCase()}
+									{t.stack.groups[g.key]}
 									<span>{String(g.items.length).padStart(2, "0")}</span>
 								</p>
 								<div className="flex flex-wrap gap-2">
@@ -55,13 +57,14 @@ export function Stack() {
 /* ───────────── Work ───────────── */
 
 export function Work() {
+	const { t, l } = useI18n();
 	const ref = useRef<HTMLDivElement>(null);
 	const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
 	const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
 	return (
 		<section id="work" className="scroll-mt-20 py-14 sm:py-20">
-			<SectionTitle index="02" kicker="experience" title="Where I've shipped." />
+			<SectionTitle index="02" kicker={t.work.kicker} title={t.work.title} />
 			<div ref={ref} className="relative pl-6 sm:pl-10">
 				<div className="absolute top-2 bottom-2 left-[5px] w-px bg-line sm:left-[13px]" />
 				<motion.div
@@ -79,16 +82,16 @@ export function Work() {
 									<div>
 										<h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{job.role}</h3>
 										<p className="mt-1 text-muted">
-											{job.company} <span className="text-white/20">·</span> {job.type}
+											{job.company} <span className="text-white/20">·</span> {l(job.type)}
 										</p>
 									</div>
-									<span className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-muted">{job.period}</span>
+									<span className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-muted">{l(job.period)}</span>
 								</div>
 								<ul className="mt-6 grid gap-3 text-[15px] text-white/75 md:grid-cols-2 md:gap-x-8">
 									{job.points.map((p) => (
-										<li key={p} className="flex gap-3">
+										<li key={p.en} className="flex gap-3">
 											<span className="mt-2.5 size-1 shrink-0 rounded-full bg-accent" />
-											{p}
+											{l(p)}
 										</li>
 									))}
 								</ul>
@@ -109,6 +112,7 @@ export function Work() {
 /* ───────────── Projects ───────────── */
 
 function BuildingPreview({ seed }: { seed: number }) {
+	const { t } = useI18n();
 	const lines = [72, 48, 86, 34, 64].map((w, i) => ((w + seed * 13 + i * 7) % 60) + 30);
 	return (
 		<div className="relative h-full p-5 font-mono text-[11px]">
@@ -122,7 +126,7 @@ function BuildingPreview({ seed }: { seed: number }) {
 					<span>
 						<span className="text-accent">$</span> npm run build
 					</span>
-					<span className="animate-pulse">compiling…</span>
+					<span className="animate-pulse">{t.projects.compiling}</span>
 				</div>
 				<div className="h-1 overflow-hidden rounded-full bg-white/5">
 					<motion.div
@@ -138,9 +142,10 @@ function BuildingPreview({ seed }: { seed: number }) {
 }
 
 export function Projects() {
+	const { t, l } = useI18n();
 	return (
 		<section id="projects" className="scroll-mt-20 py-14 sm:py-20">
-			<SectionTitle index="03" kicker="selected work" title="New builds, in progress." />
+			<SectionTitle index="03" kicker={t.projects.kicker} title={t.projects.title} />
 			<div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
 				{projects.map((p, i) => {
 					const live = p.status === "live";
@@ -166,10 +171,10 @@ export function Projects() {
 											{live ? (
 												<FiArrowUpRight className="text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
 											) : (
-												<span className="rounded-full bg-white/5 px-2 py-0.5 font-mono text-[10px] text-muted">building</span>
+												<span className="rounded-full bg-white/5 px-2 py-0.5 font-mono text-[10px] text-muted">{t.projects.building}</span>
 											)}
 										</div>
-										<p className="mt-2 flex-1 text-sm text-muted">{p.description}</p>
+										<p className="mt-2 flex-1 text-sm text-muted">{l(p.description)}</p>
 										<div className="mt-4 flex flex-wrap gap-2">
 											{p.tags.map((t) => (
 												<Tag key={t}>{t}</Tag>
@@ -184,7 +189,7 @@ export function Projects() {
 			</div>
 			<Reveal>
 				<p className="mt-6 font-mono text-xs text-muted">
-					<span className="text-accent">›</span> meanwhile, see what I&apos;m pushing on{" "}
+					<span className="text-accent">›</span> {t.projects.meanwhile}{" "}
 					<a href={profile.socials.github} target="_blank" rel="noreferrer" className="text-fg underline decoration-white/20 underline-offset-4 hover:decoration-accent">
 						GitHub
 					</a>
@@ -211,6 +216,7 @@ function TypedLine({ text, start, onDone }: { text: string; start: boolean; onDo
 }
 
 export function Contact() {
+	const { t } = useI18n();
 	const [started, setStarted] = useState(false);
 	const [typed, setTyped] = useState(false);
 	const [copied, setCopied] = useState(false);
@@ -229,7 +235,7 @@ export function Contact() {
 
 	return (
 		<section id="contact" className="scroll-mt-20 py-14 sm:py-20">
-			<SectionTitle index="04" kicker="contact" title="Let's build something." />
+			<SectionTitle index="04" kicker={t.contact.kicker} title={t.contact.title} />
 			<div className="grid gap-3 lg:grid-cols-12">
 				<Reveal className="lg:col-span-7">
 					<Card className="h-full font-mono text-sm">
@@ -262,7 +268,7 @@ export function Contact() {
 								</motion.a>
 							))}
 							<motion.p initial={{ opacity: 0 }} animate={typed ? { opacity: 1 } : {}} transition={{ delay: 0.6 }} className="flex items-center gap-2 pt-2 text-muted">
-								<StatusDot /> Kediri, ID · UTC+7 · open to remote &amp; on-site
+								<StatusDot /> {t.contact.note}
 							</motion.p>
 						</motion.div>
 					</Card>
@@ -271,21 +277,21 @@ export function Contact() {
 				<Reveal delay={0.1} className="lg:col-span-5">
 					<Card className="flex h-full flex-col justify-between gap-8 p-6 sm:p-8">
 						<p className="text-2xl leading-snug font-medium tracking-tight sm:text-3xl">
-							Hiring, freelancing, or just want to talk shop? <span className="text-muted">My inbox is open.</span>
+							{t.contact.pitch} <span className="text-muted">{t.contact.pitchMuted}</span>
 						</p>
 						<div className="flex flex-wrap gap-3">
 							<a
 								href={`mailto:${profile.email}`}
 								className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-[#04130b] transition hover:brightness-110"
 							>
-								<FiMail /> Send email
+								<FiMail /> {t.contact.send}
 							</a>
 							<button
 								onClick={copy}
 								className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm transition hover:border-white/30 hover:bg-white/5"
 							>
 								{copied ? <FiCheck className="text-accent" /> : <FiCopy />}
-								{copied ? "Copied!" : "Copy address"}
+								{copied ? t.contact.copied : t.contact.copy}
 							</button>
 						</div>
 					</Card>
@@ -296,10 +302,11 @@ export function Contact() {
 }
 
 export function Footer() {
+	const { t } = useI18n();
 	return (
 		<footer className="flex flex-col items-center justify-between gap-2 border-t border-line py-8 pb-28 font-mono text-[11px] text-muted sm:flex-row md:pb-8">
 			<p>© {new Date().getFullYear()} {profile.name}</p>
-			<p>Built with Next.js, Three.js & a lot of coffee</p>
+			<p>{t.footer.built}</p>
 		</footer>
 	);
 }

@@ -6,13 +6,19 @@ import { motion, useInView } from "framer-motion";
 import { FiArrowDownRight, FiArrowUpRight, FiGithub, FiLinkedin, FiMail, FiMapPin } from "react-icons/fi";
 import { experience, profile, stack } from "@/data/profile";
 import { nodes } from "@/data/scene";
+import { useI18n } from "@/i18n/I18nProvider";
 import LiveClock from "./LiveClock";
 import { Card, StatusDot } from "./ui";
 
 const NetworkScene = dynamic(() => import("./NetworkScene"), {
 	ssr: false,
-	loading: () => <div className="absolute inset-0 grid place-items-center font-mono text-xs text-muted">booting scene…</div>,
+	loading: () => <SceneLoading />,
 });
+
+function SceneLoading() {
+	const { t } = useI18n();
+	return <div className="absolute inset-0 grid place-items-center font-mono text-xs text-muted">{t.scene.booting}</div>;
+}
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -42,6 +48,7 @@ function AnimatedName({ text }: { text: string }) {
 }
 
 function SceneCard() {
+	const { t, l } = useI18n();
 	const ref = useRef<HTMLDivElement>(null);
 	const inView = useInView(ref, { margin: "100px" });
 	const [hovered, setHovered] = useState<string | null>(null);
@@ -70,21 +77,21 @@ function SceneCard() {
 					<span className="text-accent">›</span>{" "}
 					{node ? (
 						<>
-							<span className="text-fg">{node.label.toLowerCase()}</span> — {node.info}
+							<span className="text-fg">{node.label.toLowerCase()}</span> — {l(node.info)}
 						</>
 					) : (
 						<>
-							<span className="hidden sm:inline">hover</span>
-							<span className="sm:hidden">tap</span> a node to inspect
+							<span className="hidden sm:inline">{t.scene.hover}</span>
+							<span className="sm:hidden">{t.scene.tap}</span>
 						</>
 					)}
 				</p>
 				<div className="flex gap-3 text-muted">
 					<span className="flex items-center gap-1.5">
-						<i className="size-1.5 rounded-full bg-accent-2" /> client
+						<i className="size-1.5 rounded-full bg-accent-2" /> {t.scene.client}
 					</span>
 					<span className="flex items-center gap-1.5">
-						<i className="size-1.5 rounded-full bg-accent" /> server
+						<i className="size-1.5 rounded-full bg-accent" /> {t.scene.server}
 					</span>
 				</div>
 			</div>
@@ -93,6 +100,7 @@ function SceneCard() {
 }
 
 export default function Hero() {
+	const { t, l, locale } = useI18n();
 	const latest = experience[0];
 	const allTech = stack.flatMap((g) => g.items);
 
@@ -108,20 +116,20 @@ export default function Hero() {
 				<Card variants={item} className="flex flex-col justify-between gap-8 p-6 sm:p-8 lg:col-span-7 lg:row-span-2">
 					<div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted">
 						<span className="flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-3 py-1">
-							<StatusDot /> Available for new roles
+							<StatusDot /> {t.hero.available}
 						</span>
 						<span className="flex items-center gap-1.5 rounded-full border border-line bg-white/[0.03] px-3 py-1">
-							<FiMapPin className="size-3" /> {profile.location}
+							<FiMapPin className="size-3" /> {l(profile.location)}
 						</span>
 					</div>
 
 					<div>
-						<p className="mb-3 font-mono text-sm text-accent">Hi, I&apos;m</p>
+						<p className="mb-3 font-mono text-sm text-accent">{t.hero.greeting}</p>
 						<h1 className="text-[2.6rem] leading-[0.95] font-semibold tracking-[-0.04em] sm:text-6xl xl:text-7xl">
 							<AnimatedName text={profile.name} />
 						</h1>
 						<motion.p variants={item} className="mt-5 max-w-xl text-base text-muted sm:text-lg">
-							<span className="text-fg">{profile.role}</span> — {profile.tagline}
+							<span className="text-fg">{profile.role}</span> — {l(profile.tagline)}
 						</motion.p>
 					</div>
 
@@ -130,7 +138,7 @@ export default function Hero() {
 							href="#contact"
 							className="group inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-[#04130b] transition hover:brightness-110"
 						>
-							Let&apos;s talk
+							{t.hero.talk}
 							<FiArrowDownRight className="transition group-hover:rotate-[-45deg]" />
 						</a>
 						<a
@@ -139,7 +147,7 @@ export default function Hero() {
 							rel="noreferrer"
 							className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm transition hover:border-white/30 hover:bg-white/5"
 						>
-							Download CV <FiArrowUpRight />
+							{t.hero.cv} <FiArrowUpRight />
 						</a>
 						<div className="ml-auto flex items-center gap-1">
 							{[
@@ -167,16 +175,16 @@ export default function Hero() {
 				{/* Quick facts */}
 				<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-7">
 					<Card variants={item} className="col-span-2 p-5 sm:col-span-1">
-						<p className="font-mono text-[11px] text-muted">latest role</p>
+						<p className="font-mono text-[11px] text-muted">{t.hero.latestRole}</p>
 						<p className="mt-2 font-medium">{latest.role}</p>
 						<p className="mt-0.5 text-sm text-muted">@ {latest.company.replace("PT ", "")}</p>
 					</Card>
 					<Card variants={item} className="p-5">
-						<p className="mb-2 font-mono text-[11px] text-muted">local time · Kediri</p>
-						<LiveClock timeZone={profile.timezone} />
+						<p className="mb-2 font-mono text-[11px] text-muted">{t.hero.localTime}</p>
+						<LiveClock timeZone={profile.timezone} locale={locale} />
 					</Card>
 					<Card variants={item} className="p-5">
-						<p className="font-mono text-[11px] text-muted">GPA · Informatics</p>
+						<p className="font-mono text-[11px] text-muted">{t.hero.gpa}</p>
 						<p className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
 							{profile.education.gpa}
 							<span className="text-base text-muted"> / 4.00</span>
