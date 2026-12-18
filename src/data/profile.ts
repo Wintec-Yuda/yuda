@@ -61,7 +61,7 @@ export const stack: StackGroup[] = [
 	{ key: "backend", items: ["Node.js", "NestJS", "Laravel", "PHP", "Python", "REST API", "Microservices"] },
 	{ key: "database", items: ["PostgreSQL", "MySQL", "Redis", "MinIO"] },
 	{ key: "devops", items: ["Docker", "CI/CD", "Git"] },
-	{ key: "ai", items: ["Claude Code", "GitHub Copilot", "Cursor"] },
+	{ key: "ai", items: ["LangGraph", "LangChain", "Gemini API", "Claude Code", "GitHub Copilot", "Cursor"] },
 ];
 
 export const experience: Experience[] = [
@@ -146,6 +146,17 @@ export const projects: Project[] = [
 		repo: "https://github.com/Wintec-Yuda/inventory",
 		image: "/projects/gudangku.jpg",
 	},
-	{ title: "Project 02", description: comingSoon, tags: ["Next.js", "NestJS"], status: "building" },
+	{
+		title: "Gudangku Copilot — AI Agent",
+		description: {
+			en: "An AI agent for Gudangku built with LangGraph: it answers stock questions from live data through tools on Gudangku's API, drafts purchase orders and turns supplier invoices into goods receipts. Anything that changes stock pauses at an approval card (human-in-the-loop), and a live graph panel shows every step the agent took. Gemini with model fallback, EN/ID.",
+			id: "AI agent untuk Gudangku yang dibangun dengan LangGraph: menjawab pertanyaan stok dari data live lewat tool ke API Gudangku, menyusun draft PO, dan memproses invoice supplier menjadi penerimaan barang. Setiap aksi yang mengubah stok berhenti di kartu persetujuan (human-in-the-loop), dan panel graph live menampilkan setiap langkah agent. Gemini dengan fallback model, EN/ID.",
+		},
+		tags: ["LangGraph", "Gemini", "Next.js", "TypeScript", "PostgreSQL"],
+		status: "live",
+		url: "https://y-inventory-copilot.vercel.app",
+		repo: "https://github.com/Wintec-Yuda/inventory-copilot",
+		image: "/projects/copilot.jpg",
+	},
 	{ title: "Project 03", description: comingSoon, tags: ["React Native", "Redis"], status: "building" },
 ];
