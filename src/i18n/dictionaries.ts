@@ -52,7 +52,7 @@ const en = {
 	},
 	projects: {
 		kicker: "selected work",
-		title: "New builds, in progress.",
+		title: "Live demos, and more on the way.",
 		building: "building",
 		compiling: "compiling…",
 		meanwhile: "meanwhile, see what I'm pushing on",
@@ -124,7 +124,7 @@ const id: Dictionary = {
 	},
 	projects: {
 		kicker: "karya pilihan",
-		title: "Proyek baru, sedang dibangun.",
+		title: "Demo live, dan yang lain menyusul.",
 		building: "dibangun",
 		compiling: "mengompilasi…",
 		meanwhile: "sementara itu, lihat apa yang sedang saya kerjakan di",
