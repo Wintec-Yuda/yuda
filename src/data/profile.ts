@@ -92,7 +92,7 @@ export const experience: Experience[] = [
 	},
 	{
 		role: "Frontend Developer",
-		company: "Krida Technologies",
+		company: "PT Krida Technologies",
 		type: { en: "Remote", id: "Remote (WFH)" },
 		period: { en: "Aug 2025 — Jul 2026", id: "Agu 2025 — Jul 2026" },
 		points: [
@@ -114,6 +114,40 @@ export const experience: Experience[] = [
 			},
 		],
 		tags: ["Vue 3", "ECharts", "Leaflet", "REST API", "Figma"],
+	},
+	{
+		role: "Web Programmer",
+		company: "PT Venturo Pro Indonesia",
+		type: { en: "Internship", id: "Magang" },
+		period: { en: "Mar 2025 — Jul 2025", id: "Mar 2025 — Jul 2025" },
+		points: [
+			{
+				en: "Built a hospital information system as an individual project, with a Laravel 11 backend and a Vue 3 frontend.",
+				id: "Mengerjakan proyek mandiri sistem informasi rumah sakit dengan backend Laravel 11 dan frontend Vue 3.",
+			},
+			{
+				en: "Covered the full patient flow: registration, queue, examination and medicine pickup.",
+				id: "Membangun alur pelayanan pasien dari pendaftaran, antrean, pemeriksaan, hingga pengambilan obat.",
+			},
+		],
+		tags: ["Laravel 11", "PHP", "Vue 3"],
+	},
+	{
+		role: "Web Developer",
+		company: "PT Kalbe Farma",
+		type: { en: "Internship", id: "Magang" },
+		period: { en: "Feb 2023 — Jun 2023", id: "Feb 2023 — Jun 2023" },
+		points: [
+			{
+				en: "Designed and developed a web system that digitalized internal training, from registration to result reporting.",
+				id: "Merancang dan mengembangkan sistem web digitalisasi pelatihan internal, dari registrasi hingga pelaporan hasil.",
+			},
+			{
+				en: "Used Laravel 10 and jQuery to build an app integrated with the company database.",
+				id: "Menggunakan Laravel 10 dan jQuery untuk membangun aplikasi yang terintegrasi dengan database perusahaan.",
+			},
+		],
+		tags: ["Laravel 10", "PHP", "jQuery"],
 	},
 ];
 
