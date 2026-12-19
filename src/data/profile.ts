@@ -141,7 +141,7 @@ export const experience: Experience[] = [
 	},
 	{
 		role: "Web Developer",
-		company: "PT Dankos Farma (Kalbe Group)",
+		company: "PT Kalbe Farma",
 		type: { en: "Internship", id: "Magang" },
 		period: { en: "Feb 2023 — Jun 2023", id: "Feb 2023 — Jun 2023" },
 		points: [
