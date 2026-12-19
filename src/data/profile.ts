@@ -99,9 +99,9 @@ export const experience: Experience[] = [
 	},
 	{
 		role: "Frontend Developer",
-		company: "PT Krida Technologies",
+		company: "PT Krida Indotama Teknologi (Krida Technologies)",
 		type: { en: "Remote", id: "Remote (WFH)" },
-		period: { en: "Aug 2025 — Jul 2026", id: "Agu 2025 — Jul 2026" },
+		period: { en: "Jul 2025 — Jul 2026", id: "Jul 2025 — Jul 2026" },
 		points: [
 			{
 				en: "Built a Vue 3 operational monitoring dashboard running in real time, 24/7.",
@@ -203,6 +203,12 @@ export const projects: Project[] = [
 ];
 
 export const certificates: Certificate[] = [
+	{
+		title: { en: "Employment Letter — Frontend Developer", id: "Surat Keterangan Kerja — Frontend Developer" },
+		issuer: "PT Krida Indotama Teknologi (Krida Technologies)",
+		period: { en: "Jul 2025 — Jul 2026", id: "Jul 2025 — Jul 2026" },
+		image: "/certificates/krida.jpg",
+	},
 	{
 		title: { en: "Web Programmer Internship", id: "Magang Web Programmer" },
 		issuer: "PT Venturo Pro Indonesia",

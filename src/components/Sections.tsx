@@ -206,14 +206,14 @@ export function Certificates() {
 	return (
 		<section id="certificates" className="scroll-mt-20 py-14 sm:py-20">
 			<SectionTitle index="04" kicker={t.certificates.kicker} title={t.certificates.title} />
-			<div className="grid gap-3 sm:grid-cols-2">
+			<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 				{certificates.map((c, i) => (
 					<Reveal key={c.image} delay={i * 0.08}>
 						<Card className="group h-full">
 							<a href={c.image} target="_blank" rel="noreferrer" aria-label={`${t.certificates.view}: ${l(c.title)}`} className="flex h-full flex-col">
 								<div className="aspect-[1600/1131] overflow-hidden border-b border-line bg-white/[0.02]">
 									{/* eslint-disable-next-line @next/next/no-img-element */}
-									<img src={c.image} alt={`${l(c.title)}, ${c.issuer}`} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+									<img src={c.image} alt={`${l(c.title)}, ${c.issuer}`} loading="lazy" className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105" />
 								</div>
 								<div className="flex flex-1 items-start justify-between gap-4 p-5">
 									<div>
