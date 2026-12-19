@@ -27,6 +27,13 @@ export type Project = {
 	image?: string;
 };
 
+export type Certificate = {
+	title: Localized;
+	issuer: string;
+	period: Localized;
+	image: string;
+};
+
 export const profile = {
 	name: "Mochamad Yuda Trinurais",
 	shortName: "Yuda",
@@ -134,7 +141,7 @@ export const experience: Experience[] = [
 	},
 	{
 		role: "Web Developer",
-		company: "PT Kalbe Farma",
+		company: "PT Dankos Farma (Kalbe Group)",
 		type: { en: "Internship", id: "Magang" },
 		period: { en: "Feb 2023 — Jun 2023", id: "Feb 2023 — Jun 2023" },
 		points: [
@@ -193,4 +200,19 @@ export const projects: Project[] = [
 		image: "/projects/copilot.jpg",
 	},
 	{ title: "Project 03", description: comingSoon, tags: ["React Native", "Redis"], status: "building" },
+];
+
+export const certificates: Certificate[] = [
+	{
+		title: { en: "Web Programmer Internship", id: "Magang Web Programmer" },
+		issuer: "PT Venturo Pro Indonesia",
+		period: { en: "Mar — Jul 2025", id: "Mar — Jul 2025" },
+		image: "/certificates/venturo.jpg",
+	},
+	{
+		title: { en: "MSIB Batch 4 — Web Developer", id: "MSIB Angkatan 4 — Web Developer" },
+		issuer: "PT Dankos Farma (A Kalbe Company)",
+		period: { en: "Feb — Jun 2023", id: "Feb — Jun 2023" },
+		image: "/certificates/msib-dankos.jpg",
+	},
 ];

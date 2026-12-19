@@ -57,6 +57,11 @@ const en = {
 		compiling: "compiling…",
 		meanwhile: "meanwhile, see what I'm pushing on",
 	},
+	certificates: {
+		kicker: "certificates",
+		title: "Proof of work.",
+		view: "View certificate",
+	},
 	contact: {
 		kicker: "contact",
 		title: "Let's build something.",
@@ -128,6 +133,11 @@ const id: Dictionary = {
 		building: "dibangun",
 		compiling: "mengompilasi…",
 		meanwhile: "sementara itu, lihat apa yang sedang saya kerjakan di",
+	},
+	certificates: {
+		kicker: "sertifikat",
+		title: "Bukti pengalaman.",
+		view: "Lihat sertifikat",
 	},
 	contact: {
 		kicker: "kontak",

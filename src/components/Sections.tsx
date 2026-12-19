@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { FiArrowUpRight, FiCheck, FiCopy, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
-import { experience, profile, projects, stack } from "@/data/profile";
+import { certificates, experience, profile, projects, stack } from "@/data/profile";
 import { useI18n } from "@/i18n/I18nProvider";
 import { Card, Reveal, SectionTitle, StatusDot, Tag } from "./ui";
 
@@ -199,6 +199,39 @@ export function Projects() {
 	);
 }
 
+/* ───────────── Certificates ───────────── */
+
+export function Certificates() {
+	const { t, l } = useI18n();
+	return (
+		<section id="certificates" className="scroll-mt-20 py-14 sm:py-20">
+			<SectionTitle index="04" kicker={t.certificates.kicker} title={t.certificates.title} />
+			<div className="grid gap-3 sm:grid-cols-2">
+				{certificates.map((c, i) => (
+					<Reveal key={c.image} delay={i * 0.08}>
+						<Card className="group h-full">
+							<a href={c.image} target="_blank" rel="noreferrer" aria-label={`${t.certificates.view}: ${l(c.title)}`} className="flex h-full flex-col">
+								<div className="aspect-[1600/1131] overflow-hidden border-b border-line bg-white/[0.02]">
+									{/* eslint-disable-next-line @next/next/no-img-element */}
+									<img src={c.image} alt={`${l(c.title)}, ${c.issuer}`} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+								</div>
+								<div className="flex flex-1 items-start justify-between gap-4 p-5">
+									<div>
+										<h3 className="font-semibold">{l(c.title)}</h3>
+										<p className="mt-1 text-sm text-muted">{c.issuer}</p>
+										<p className="mt-3 font-mono text-[11px] text-muted">{l(c.period)}</p>
+									</div>
+									<FiArrowUpRight className="mt-1 shrink-0 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+								</div>
+							</a>
+						</Card>
+					</Reveal>
+				))}
+			</div>
+		</section>
+	);
+}
+
 /* ───────────── Contact ───────────── */
 
 function TypedLine({ text, start, onDone }: { text: string; start: boolean; onDone?: () => void }) {
@@ -235,7 +268,7 @@ export function Contact() {
 
 	return (
 		<section id="contact" className="scroll-mt-20 py-14 sm:py-20">
-			<SectionTitle index="04" kicker={t.contact.kicker} title={t.contact.title} />
+			<SectionTitle index="05" kicker={t.contact.kicker} title={t.contact.title} />
 			<div className="grid gap-3 lg:grid-cols-12">
 				<Reveal className="lg:col-span-7">
 					<Card className="h-full font-mono text-sm">
