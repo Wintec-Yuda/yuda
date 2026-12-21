@@ -6,7 +6,7 @@ const en = {
 	meta: {
 		title: "Mochamad Yuda Trinurais — Fullstack Developer",
 		description:
-			"Fullstack developer building web & mobile products with React, Next.js, Vue, React Native, NestJS and Laravel.",
+			"Fullstack developer building web & mobile products with React, Next.js, Vue, React Native, NestJS, Laravel and Go.",
 		ogDescription: "Web & mobile products, end to end.",
 	},
 	nav: {
@@ -83,7 +83,7 @@ const id: Dictionary = {
 	meta: {
 		title: "Mochamad Yuda Trinurais — Fullstack Developer",
 		description:
-			"Fullstack developer yang membangun produk web & mobile dengan React, Next.js, Vue, React Native, NestJS, dan Laravel.",
+			"Fullstack developer yang membangun produk web & mobile dengan React, Next.js, Vue, React Native, NestJS, Laravel, dan Go.",
 		ogDescription: "Produk web & mobile, dari awal sampai akhir.",
 	},
 	nav: {

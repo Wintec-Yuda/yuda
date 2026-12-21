@@ -58,8 +58,8 @@ export const profile = {
 		gpa: "3.84",
 	},
 	about: {
-		en: "Fullstack developer with an Informatics Engineering degree (GPA 3.84). I work across React, Next.js, Vue and React Native on the frontend, and Node.js, NestJS and Laravel on the backend. I design microservices and REST APIs, run PostgreSQL, MySQL and Redis, and ship with Docker and CI/CD. I use AI tools like Claude Code with a structured flow (plan, build, review, refactor) so every line is validated before it reaches the codebase.",
-		id: "Fullstack developer lulusan S1 Teknik Informatika (IPK 3.84). Saya bekerja dengan React, Next.js, Vue, dan React Native di sisi frontend, serta Node.js, NestJS, dan Laravel di sisi backend. Saya merancang microservice dan REST API, mengelola PostgreSQL, MySQL, dan Redis, serta melakukan deployment dengan Docker dan CI/CD. Saya memakai AI tools seperti Claude Code dengan alur terstruktur (perencanaan, implementasi, review, refactoring) agar setiap baris kode tervalidasi sebelum masuk codebase.",
+		en: "Fullstack developer with an Informatics Engineering degree (GPA 3.84). I work across React, Next.js, Vue and React Native on the frontend, and Node.js, NestJS, Laravel and Go on the backend. I design microservices and REST APIs, run PostgreSQL, MySQL and Redis, and ship with Docker and CI/CD. I use AI tools like Claude Code with a structured flow (plan, build, review, refactor) so every line is validated before it reaches the codebase.",
+		id: "Fullstack developer lulusan S1 Teknik Informatika (IPK 3.84). Saya bekerja dengan React, Next.js, Vue, dan React Native di sisi frontend, serta Node.js, NestJS, Laravel, dan Go di sisi backend. Saya merancang microservice dan REST API, mengelola PostgreSQL, MySQL, dan Redis, serta melakukan deployment dengan Docker dan CI/CD. Saya memakai AI tools seperti Claude Code dengan alur terstruktur (perencanaan, implementasi, review, refactoring) agar setiap baris kode tervalidasi sebelum masuk codebase.",
 	},
 };
 
