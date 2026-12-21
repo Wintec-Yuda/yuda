@@ -199,7 +199,19 @@ export const projects: Project[] = [
 		repo: "https://github.com/Wintec-Yuda/inventory-copilot",
 		image: "/projects/copilot.jpg",
 	},
-	{ title: "Project 03", description: comingSoon, tags: ["React Native", "Redis"], status: "building" },
+	{
+		title: "Fondasi — Dev Cheat Sheet",
+		description: {
+			en: "An Indonesian cheat sheet of 70 web development fundamentals in 12 topics, from auth and security to databases, APIs, jobs and deployment. Each page is a quick card: an animated request flow, must and never rules, picks for Laravel, Next.js, Go, React and Vue, and a copy-ready AI prompt.",
+			id: "Contekan berbahasa Indonesia berisi 70 fundamental web development dalam 12 topik, dari autentikasi dan keamanan sampai database, API, job, dan deployment. Setiap halaman berupa kartu singkat: alur request beranimasi, aturan wajib dan jangan, pilihan untuk Laravel, Next.js, Go, React, dan Vue, serta prompt AI siap salin.",
+		},
+		tags: ["Next.js", "TypeScript", "MDX", "Tailwind CSS"],
+		status: "live",
+		url: "https://fondasi.vercel.app",
+		repo: "https://github.com/Wintec-Yuda/fondasi",
+		image: "/projects/fondasi.jpg",
+	},
+	{ title: "Project 04", description: comingSoon, tags: ["React Native", "Redis"], status: "building" },
 ];
 
 export const certificates: Certificate[] = [
