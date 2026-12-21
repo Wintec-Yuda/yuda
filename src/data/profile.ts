@@ -65,7 +65,7 @@ export const profile = {
 
 export const stack: StackGroup[] = [
 	{ key: "frontend", items: ["React", "Next.js", "Vue", "React Native", "TypeScript", "JavaScript", "Tailwind CSS"] },
-	{ key: "backend", items: ["Node.js", "NestJS", "Laravel", "PHP", "Python", "REST API", "Microservices"] },
+	{ key: "backend", items: ["Node.js", "NestJS", "Laravel", "PHP", "Go", "Python", "REST API", "Microservices"] },
 	{ key: "database", items: ["PostgreSQL", "MySQL", "Redis", "MinIO"] },
 	{ key: "devops", items: ["Docker", "CI/CD", "Git"] },
 	{ key: "ai", items: ["LangGraph", "LangChain", "Gemini API", "Claude Code", "GitHub Copilot", "Cursor"] },
