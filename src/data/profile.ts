@@ -181,6 +181,18 @@ export const projects: Project[] = [
 		image: "/projects/assyifa-water.jpg",
 	},
 	{
+		title: "Fondasi — Dev Cheat Sheet",
+		description: {
+			en: "An Indonesian cheat sheet of 147 software development fundamentals in 18 topics, from auth, security and databases to payments, mobile apps, AI features and deployment. Each page is a quick card: an animated flow or worked example, must and never rules, picks for Laravel, Next.js, NestJS, Go, React and Vue, and a copy-ready AI prompt.",
+			id: "Contekan berbahasa Indonesia berisi 147 fundamental pengembangan aplikasi dalam 18 topik, dari autentikasi, keamanan, dan database sampai pembayaran, aplikasi mobile, fitur AI, dan deployment. Setiap halaman berupa kartu singkat: alur beranimasi atau contoh langsung, aturan wajib dan jangan, pilihan untuk Laravel, Next.js, NestJS, Go, React, dan Vue, serta prompt AI siap salin.",
+		},
+		tags: ["Next.js", "TypeScript", "MDX", "Tailwind CSS"],
+		status: "live",
+		url: "https://fondasi.vercel.app",
+		repo: "https://github.com/Wintec-Yuda/fondasi",
+		image: "/projects/fondasi.jpg",
+	},
+	{
 		title: "Gudangku — Inventory",
 		description: {
 			en: "Multi-warehouse inventory app: stock in, out, transfers and stock counts, manager approval for big stock-outs, full audit trail, EN/ID. Stock logic lives in Postgres so stock never goes negative, even under concurrent requests. Live demo with one-click roles.",
@@ -203,18 +215,6 @@ export const projects: Project[] = [
 		url: "https://y-inventory-copilot.vercel.app",
 		repo: "https://github.com/Wintec-Yuda/inventory-copilot",
 		image: "/projects/copilot.jpg",
-	},
-	{
-		title: "Fondasi — Dev Cheat Sheet",
-		description: {
-			en: "An Indonesian cheat sheet of 147 software development fundamentals in 18 topics, from auth, security and databases to payments, mobile apps, AI features and deployment. Each page is a quick card: an animated flow or worked example, must and never rules, picks for Laravel, Next.js, NestJS, Go, React and Vue, and a copy-ready AI prompt.",
-			id: "Contekan berbahasa Indonesia berisi 147 fundamental pengembangan aplikasi dalam 18 topik, dari autentikasi, keamanan, dan database sampai pembayaran, aplikasi mobile, fitur AI, dan deployment. Setiap halaman berupa kartu singkat: alur beranimasi atau contoh langsung, aturan wajib dan jangan, pilihan untuk Laravel, Next.js, NestJS, Go, React, dan Vue, serta prompt AI siap salin.",
-		},
-		tags: ["Next.js", "TypeScript", "MDX", "Tailwind CSS"],
-		status: "live",
-		url: "https://fondasi.vercel.app",
-		repo: "https://github.com/Wintec-Yuda/fondasi",
-		image: "/projects/fondasi.jpg",
 	},
 ];
 
