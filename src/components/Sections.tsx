@@ -168,10 +168,10 @@ export function Projects() {
 									<div className="flex flex-1 flex-col p-5">
 										<div className="flex items-center justify-between">
 											<h3 className="font-semibold">{p.title}</h3>
-											{live ? (
+											{live && p.url ? (
 												<FiArrowUpRight className="text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
 											) : (
-												<span className="rounded-full bg-white/5 px-2 py-0.5 font-mono text-[10px] text-muted">{t.projects.building}</span>
+												<span className="shrink-0 rounded-full bg-white/5 px-2 py-0.5 font-mono text-[10px] text-muted">{live ? t.projects.privateCode : t.projects.building}</span>
 											)}
 										</div>
 										<p className="mt-2 flex-1 text-sm text-muted">{l(p.description)}</p>

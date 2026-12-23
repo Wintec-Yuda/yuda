@@ -158,7 +158,7 @@ export const experience: Experience[] = [
 	},
 ];
 
-// Project baru: tambahkan di sini. status: "live" | "building"
+// Project baru: tambahkan di sini. status: "live" | "building". Tanpa url, kartunya tidak bisa diklik dan diberi label kode privat.
 // Contoh project live:
 // {
 //   title: "Nama Project",
@@ -169,12 +169,17 @@ export const experience: Experience[] = [
 //   repo: "https://github.com/...",
 //   image: "/projects/nama.png",
 // },
-const comingSoon: Localized = {
-	en: "Something new is being built here. Stay tuned.",
-	id: "Sesuatu yang baru sedang dibangun di sini. Nantikan ya.",
-};
-
 export const projects: Project[] = [
+	{
+		title: "Assyifa Water — Delivery",
+		description: {
+			en: "Android app and web dashboard built for a water-gallon delivery business. Customers order from their phone; the owner runs scheduling, routes, stock and payments, even without signal. Delivery routes follow real roads using Dijkstra on map tiles, and Postgres row-level security limits what each role can read. Code can be walked through in an interview.",
+			id: "Aplikasi Android dan dashboard web untuk usaha antar galon. Pelanggan memesan dari HP; pemilik mengatur jadwal, rute, stok, dan pembayaran, termasuk saat tidak ada sinyal. Rute antar mengikuti jalan dengan algoritma Dijkstra dari data peta, dan akses data tiap peran dibatasi row-level security di Postgres. Kodenya bisa ditunjukkan saat wawancara.",
+		},
+		tags: ["React Native", "Expo", "Next.js", "TypeScript", "Supabase", "PostgreSQL"],
+		status: "live",
+		image: "/projects/assyifa-water.jpg",
+	},
 	{
 		title: "Gudangku — Inventory",
 		description: {
@@ -202,8 +207,8 @@ export const projects: Project[] = [
 	{
 		title: "Fondasi — Dev Cheat Sheet",
 		description: {
-			en: "An Indonesian cheat sheet of 70 web development fundamentals in 12 topics, from auth and security to databases, APIs, jobs and deployment. Each page is a quick card: an animated request flow, must and never rules, picks for Laravel, Next.js, Go, React and Vue, and a copy-ready AI prompt.",
-			id: "Contekan berbahasa Indonesia berisi 70 fundamental web development dalam 12 topik, dari autentikasi dan keamanan sampai database, API, job, dan deployment. Setiap halaman berupa kartu singkat: alur request beranimasi, aturan wajib dan jangan, pilihan untuk Laravel, Next.js, Go, React, dan Vue, serta prompt AI siap salin.",
+			en: "An Indonesian cheat sheet of 147 software development fundamentals in 18 topics, from auth, security and databases to payments, mobile apps, AI features and deployment. Each page is a quick card: an animated flow or worked example, must and never rules, picks for Laravel, Next.js, NestJS, Go, React and Vue, and a copy-ready AI prompt.",
+			id: "Contekan berbahasa Indonesia berisi 147 fundamental pengembangan aplikasi dalam 18 topik, dari autentikasi, keamanan, dan database sampai pembayaran, aplikasi mobile, fitur AI, dan deployment. Setiap halaman berupa kartu singkat: alur beranimasi atau contoh langsung, aturan wajib dan jangan, pilihan untuk Laravel, Next.js, NestJS, Go, React, dan Vue, serta prompt AI siap salin.",
 		},
 		tags: ["Next.js", "TypeScript", "MDX", "Tailwind CSS"],
 		status: "live",
@@ -211,7 +216,6 @@ export const projects: Project[] = [
 		repo: "https://github.com/Wintec-Yuda/fondasi",
 		image: "/projects/fondasi.jpg",
 	},
-	{ title: "Project 04", description: comingSoon, tags: ["React Native", "Redis"], status: "building" },
 ];
 
 export const certificates: Certificate[] = [
