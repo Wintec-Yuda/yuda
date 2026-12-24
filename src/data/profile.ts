@@ -198,7 +198,7 @@ export const projects: Project[] = [
 			en: "Multi-warehouse inventory app: stock in, out, transfers and stock counts, manager approval for big stock-outs, full audit trail, EN/ID. Stock logic lives in Postgres so stock never goes negative, even under concurrent requests. Live demo with one-click roles.",
 			id: "Aplikasi inventory multi-gudang: barang masuk, keluar, transfer, dan stock opname, approval manager untuk stok keluar besar, audit trail lengkap, EN/ID. Logika stok ada di Postgres sehingga stok tidak pernah minus, bahkan saat request bersamaan. Demo live dengan login role sekali klik.",
 		},
-		tags: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "Supabase"],
+		tags: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "Neon"],
 		status: "live",
 		url: "https://y-inventory.vercel.app",
 		repo: "https://github.com/Wintec-Yuda/inventory",
