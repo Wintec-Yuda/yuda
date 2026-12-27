@@ -216,6 +216,18 @@ export const projects: Project[] = [
 		repo: "https://github.com/Wintec-Yuda/inventory-copilot",
 		image: "/projects/copilot.jpg",
 	},
+	{
+		title: "Laptop Twin — Digital Twin",
+		description: {
+			en: "A digital twin of my own MacBook's battery. It records the real sensors every minute, predicts the charge one hour ahead, then scores each prediction against what actually happened. The result is a 3D laptop you can take apart, with a timeline to replay and what-if scenarios. The online demo plays back a real recording; live data stays on the laptop.",
+			id: "Kembaran digital baterai MacBook saya sendiri. Sensor aslinya direkam tiap menit, isinya ditebak satu jam ke depan, lalu setiap tebakan dinilai dengan kenyataan. Hasilnya tampil di laptop 3D yang bisa dibongkar, dengan garis waktu yang bisa diputar ulang dan skenario \"bagaimana kalau\". Demo online memutar rekaman asli; data langsungnya tetap di laptop.",
+		},
+		tags: ["Next.js", "TypeScript", "Three.js", "SQLite", "GitHub Actions"],
+		status: "live",
+		url: "https://wintec-yuda.github.io/laptop-twin/",
+		repo: "https://github.com/Wintec-Yuda/laptop-twin",
+		image: "/projects/laptop-twin.jpg",
+	},
 ];
 
 export const certificates: Certificate[] = [
