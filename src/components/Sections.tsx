@@ -270,7 +270,7 @@ export function Contact() {
 		<section id="contact" className="scroll-mt-20 py-14 sm:py-20">
 			<SectionTitle index="05" kicker={t.contact.kicker} title={t.contact.title} />
 			<div className="grid gap-3 lg:grid-cols-12">
-				<Reveal className="lg:col-span-7">
+				<Reveal className="min-w-0 lg:col-span-7">
 					<Card className="h-full font-mono text-sm">
 						<div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
 							<span className="size-2.5 rounded-full bg-[#ff5f57]/70" />
@@ -295,8 +295,8 @@ export function Contact() {
 									transition={{ delay: 0.15 + i * 0.12 }}
 									className="group flex items-center gap-3 rounded-lg px-2 py-1.5 -mx-2 transition hover:bg-white/[0.04]"
 								>
-									<r.icon className="text-muted group-hover:text-accent" />
-									<span className="w-16 text-muted">{r.k}</span>
+									<r.icon className="shrink-0 text-muted group-hover:text-accent" />
+									<span className="hidden w-16 shrink-0 text-muted sm:block">{r.k}</span>
 									<span className="truncate text-fg group-hover:text-accent">{r.v}</span>
 								</motion.a>
 							))}
