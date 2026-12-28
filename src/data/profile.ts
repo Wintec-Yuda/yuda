@@ -217,6 +217,17 @@ export const projects: Project[] = [
 		image: "/projects/copilot.jpg",
 	},
 	{
+		title: "Road Twin — Digital Twin",
+		description: {
+			en: "A digital twin of Helsinki's Ring I road, built on open data from six real traffic sensors. Replay actual traffic jams in 3D, close a lane to see how the queue grows, or let it search for the smallest change that would clear the jam. The traffic simulation runs in the browser, and its replays were checked against days it had not seen. A live view shows the road right now.",
+			id: "Kembaran digital jalan lingkar Kehä I di Helsinki, dari data terbuka enam sensor lalu lintas sungguhan. Macet yang benar-benar terjadi bisa diputar ulang dalam 3D, lajurnya bisa ditutup untuk melihat antreannya memanjang, dan perubahan terkecil supaya tidak macet bisa dicari otomatis. Simulasinya berjalan di browser, dan putar ulangnya diuji dengan hari yang belum pernah dilihatnya. Ada juga tampilan live keadaan jalan saat ini.",
+		},
+		tags: ["Next.js", "TypeScript", "Three.js", "Simulation", "Open Data"],
+		status: "live",
+		url: "https://road-twin.vercel.app",
+		image: "/projects/road-twin.jpg",
+	},
+	{
 		title: "Laptop Twin — Digital Twin",
 		description: {
 			en: "A digital twin of my own MacBook's battery. It records the real sensors every minute, predicts the charge one hour ahead, then scores each prediction against what actually happened. The result is a 3D laptop you can take apart, with a timeline to replay and what-if scenarios. The online demo plays back a real recording; live data stays on the laptop.",
